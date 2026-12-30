@@ -1,0 +1,225 @@
+---
+import { Image } from 'astro:assets';
+import CloseIcon from '../assets/icons/CloseIcon.astro';
+import riceBowl from '../assets/images/rice/basmati-bowl.jpg';
+import riceSpiced from '../assets/images/rice/basmati-cooked-spiced.jpg';
+import riceMacro1 from '../assets/images/rice/basmati-macro-1.jpg';
+import riceMacro2 from '../assets/images/rice/basmati-macro-2.jpg';
+import riceHeap from '../assets/images/rice/basmati-heap.jpg';
+import riceCilantro from '../assets/images/rice/basmati-cooked-cilantro.jpg';
+import paddyDrying from '../assets/images/rice/paddy-drying.jpg';
+import blackRice from '../assets/images/products/black-rice.jpg';
+import jaggeryCubes from '../assets/images/products/jaggery-cubes.jpg';
+import jaggeryLarge from '../assets/images/products/jaggery-large-blocks.jpg';
+import jaggerySmall from '../assets/images/products/jaggery-small-pieces.jpg';
+import jaggerySizes from '../assets/images/products/jaggery-sizes.jpg';
+import craftShop from '../assets/images/products/handicraft-cane-shop.jpg';
+import craftSofaSwings from '../assets/images/products/handicraft-sofa-swings.jpg';
+import craftSwing from '../assets/images/products/handicraft-swing-chair.jpg';
+import craftChairs from '../assets/images/products/handicraft-cane-chairs.jpg';
+import makhana from '../assets/images/products/makhana-roasted.jpg';
+import cardamom from '../assets/images/products/green-cardamom.jpg';
+import { categories, company } from '../site';
+
+const images = {
+  riceBowl, riceSpiced, riceMacro1, riceMacro2, riceHeap, riceCilantro,
+  paddyDrying, blackRice, jaggeryCubes, jaggeryLarge, jaggerySmall, jaggerySizes, makhana, cardamom,
+  craftShop, craftSofaSwings, craftSwing, craftChairs,
+};
+
+const countItems = (c: (typeof categories)[number]) =>
+  c.groups.reduce((n, g) => n + g.items.length, 0);
+---
+
+<section class="bg-bgDark1 w-full py-24 lg:py-32" id="products">
+  <div class="content-container">
+    <div class="fade-in">
+      <div class="mb-16 text-center">
+        <span class="block-subtitle mb-6 block">Our products</span>
+        <h2 class="block-big-title mb-6">What we export</h2>
+        <p class="text-secondaryText mx-auto max-w-2xl leading-relaxed">
+          {company.name} sources and exports a wide range of Indian agricultural products and
+          handicrafts. Select a product to see every variety and grade we offer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              class="card card-colored-hover group flex cursor-pointer flex-col overflow-hidden text-left"
+              data-open-category={cat.id}
+              aria-haspopup="dialog"
+              aria-controls={`category-${cat.id}`}
+            >
+              <div class="relative h-48 w-full overflow-hidden">
+                <Image
+                  src={images[cat.image]}
+                  alt={cat.imageAlt}
+                  widths={[400, 800]}
+                  sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span class="bg-bgDark1/80 text-primaryText absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
+                  {countItems(cat)} {countItems(cat) === 1 ? 'type' : 'types'}
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="content-title mb-2 text-xl">{cat.name}</h3>
+                <p class="text-secondaryText mb-5 text-sm leading-relaxed">{cat.summary}</p>
+                <span class="text-secondaryColor mt-auto text-sm font-semibold group-hover:underline">
+                  View all {cat.name.toLowerCase()} →
+                </span>
+              </div>
+            </button>
+          ))
+        }
+
+        <a
+          href="#contact"
+          class="card card-colored-hover group flex flex-col justify-between p-6"
+          style="background-image: radial-gradient(ellipse at top left, rgba(99,102,241,0.18), transparent 60%);"
+        >
+          <div>
+            <div
+              class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl text-3xl font-light text-primaryColor"
+              style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);"
+              aria-hidden="true"
+            >
+              +
+            </div>
+            <h3 class="content-title mb-2 text-xl">And much more</h3>
+            <p class="text-secondaryText text-sm leading-relaxed">
+              Looking for another Indian product? We source and export a wide range of goods.
+              Tell us what you need and we will find it for you.
+            </p>
+          </div>
+          <span class="text-secondaryColor mt-6 text-sm font-semibold group-hover:underline">
+            Ask us →
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{
+  categories.map((cat) => (
+    <dialog
+      id={`category-${cat.id}`}
+      class="category-modal modal-backdrop"
+      aria-labelledby={`category-${cat.id}-title`}
+    >
+      <div class="bg-bgDark2 main-border-gray-darker relative flex max-h-[100dvh] w-screen flex-col overflow-hidden sm:max-h-[92vh] sm:w-[95vw] sm:max-w-[90rem] sm:rounded-2xl">
+        <div class="border-mainBorderSubtler flex items-start justify-between gap-4 border-b px-6 py-5 sm:px-8">
+          <div>
+            <span class="block-subtitle mb-2 block">{company.name} exports</span>
+            <h2 id={`category-${cat.id}-title`} class="text-primaryText text-2xl font-bold sm:text-3xl">
+              {cat.name}
+            </h2>
+          </div>
+          <button class="modal-close-button static! mt-1 shrink-0" data-close-category aria-label="Close">
+            <CloseIcon />
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-6 py-6 sm:px-8">
+          {cat.groups.map((group) => (
+            <div class="mb-10 last:mb-6">
+              {cat.groups.length > 1 && (
+                <h3 class="text-primaryText mb-4 text-lg font-bold">{group.title}</h3>
+              )}
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {group.items.map((item) => (
+                  <article class="card flex flex-col overflow-hidden">
+                    {item.image ? (
+                      <Image
+                        src={images[item.image]}
+                        alt={item.imageAlt ?? item.name}
+                        widths={[320, 640]}
+                        sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, 90vw"
+                        class="h-32 w-full object-cover"
+                      />
+                    ) : (
+                      <div
+                        class="flex h-32 w-full items-center justify-center"
+                        style="background: radial-gradient(ellipse at center, rgba(99,102,241,0.14), transparent 70%);"
+                        aria-hidden="true"
+                      >
+                        <span class="text-secondaryColor text-lg font-bold tracking-wide">{item.name}</span>
+                      </div>
+                    )}
+                    <div class="flex flex-1 flex-col p-5">
+                      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <h4 class="content-title">{item.name}</h4>
+                        {item.agl && (
+                          <span class="text-secondaryColor text-xs font-semibold whitespace-nowrap" title="Average grain length (uncooked)">
+                            AGL {item.agl}
+                          </span>
+                        )}
+                      </div>
+                      <p class="text-secondaryText mb-4 text-sm leading-relaxed">{item.description}</p>
+                      <ul class="mt-auto flex flex-wrap gap-2" aria-label="Available forms">
+                        {item.forms.map((form) => (
+                          <li class="border-mainBorder text-primaryText rounded-full border px-3 py-1 text-xs">
+                            {form}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {cat.spec && (
+            <div class="card mb-6 p-6">
+              <h3 class="content-title mb-1">Standard export specification</h3>
+              {cat.specNote && <p class="text-secondaryText mb-5 text-sm">{cat.specNote}</p>}
+              <dl class="grid grid-cols-2 gap-5 md:grid-cols-3">
+                {cat.spec.map((s) => (
+                  <div>
+                    <dt class="text-secondaryText text-xs tracking-wider uppercase">{s.label}</dt>
+                    <dd class="text-primaryText mt-1 font-semibold">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+
+        <div class="border-mainBorderSubtler flex flex-col items-center justify-between gap-3 border-t px-6 py-4 sm:flex-row sm:px-8">
+          <p class="text-secondaryText text-sm">Samples and private-label packing available.</p>
+          <a href="#contact" class="contained-button h-11 rounded-xl px-6 text-sm" data-close-category>
+            Request a quote for {cat.name.toLowerCase()}
+          </a>
+        </div>
+      </div>
+    </dialog>
+  ))
+}
+
+<script>
+  const initCategoryModals = () => {
+    document.querySelectorAll<HTMLElement>('[data-open-category]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dialog = document.getElementById(`category-${btn.dataset.openCategory}`);
+        (dialog as HTMLDialogElement | null)?.showModal();
+      });
+    });
+
+    document.querySelectorAll<HTMLDialogElement>('dialog.category-modal').forEach((dialog) => {
+      dialog.querySelectorAll('[data-close-category]').forEach((el) =>
+        el.addEventListener('click', () => dialog.close())
+      );
+      // Click on the dimmed backdrop closes the popup.
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initCategoryModals);
+</script>

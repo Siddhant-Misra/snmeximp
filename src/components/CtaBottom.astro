@@ -1,4 +1,9 @@
-<section class="bg-bgDark2 relative flex w-full justify-center pt-24 pb-20 lg:pt-32 lg:pb-32">
+---
+import { company } from '../site';
+const waText = encodeURIComponent('Hello SNM EXIMP, I would like a quote.');
+---
+
+<section class="bg-bgDark2 relative flex w-full justify-center pt-24 pb-20 lg:pt-32 lg:pb-32" id="contact">
   <div
     class="pointer-events-none absolute top-1/2 left-1/2 h-[50rem] w-[75rem] -translate-x-1/2 -translate-y-1/2"
     style="background: radial-gradient(ellipse 50% 40% at center, rgba(99,102,241,0.06) 0%, transparent 100%)"
@@ -6,25 +11,31 @@
   </div>
   <div class="content-container relative z-10">
     <div class="fade-in mx-auto max-w-4xl text-center">
-      <h2 class="block-big-title mb-6">Join 10,000+ teams who trust Tailcast</h2>
+      <h2 class="block-big-title mb-6">Request a quote</h2>
       <p class="text-secondaryText mb-10 text-lg leading-relaxed">
-        Free forever for small projects, scalable for growing teams.
+        Tell us the product, grade, packing, quantity and destination port. We usually reply
+        within one working day.
       </p>
       <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <button
+        <a
           class="contained-button h-12 w-52 text-base"
-          data-open-modal
-          aria-label="Get started"
+          href={`mailto:${company.email}?subject=${encodeURIComponent('Export enquiry')}`}
         >
-          Get started
-        </button>
-        <button
+          Email us
+        </a>
+        <a
           class="outlined-button flex h-12 w-52 items-center justify-center text-base"
-          data-open-modal
-          aria-label="Contact sales"
+          href={`https://wa.me/${company.whatsapp}?text=${waText}`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          Talk to sales
-        </button>
+          WhatsApp us
+        </a>
+      </div>
+      <div class="text-secondaryText mt-10 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-8">
+        <a class="hover:text-primaryText" href={`mailto:${company.email}`}>{company.email}</a>
+        <a class="hover:text-primaryText" href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a>
+        <span>{company.address}</span>
       </div>
     </div>
   </div>

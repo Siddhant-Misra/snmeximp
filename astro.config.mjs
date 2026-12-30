@@ -3,8 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://themewagon.github.io/tailcast',
-  base: '/tailcast',
+  site: 'https://www.snmeximp.com',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

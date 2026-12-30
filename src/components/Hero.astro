@@ -1,83 +1,67 @@
 ---
 import { Image } from 'astro:assets';
-import dashboard from '../assets/images/dashboard.jpg';
+import terminal from '../assets/images/products/container-terminal.jpg';
+import { company } from '../site';
 ---
 
-<section
-  class="bg-bgDark1 mb-[28vw] flex w-full items-center justify-center pb-24 sm:pb-32 md:mb-[18vw] md:pb-44 lg:mb-[10vw] lg:pb-0 xl:mb-[13vw] 2xl:mb-60"
-  id="home"
->
-  <!-- <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 65%)"></div> -->
+<section class="bg-bgDark1 relative w-full overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28" id="home">
   <div
-    class="flex w-full flex-col items-center justify-center pt-16 text-center md:w-[50rem] md:pt-16 lg:pt-20 xl:w-[56.25rem]"
+    class="pointer-events-none absolute top-0 right-0 h-[40rem] w-[60rem] translate-x-1/3 -translate-y-1/4"
+    style="background: radial-gradient(ellipse at center, rgba(99,102,241,0.10) 0%, transparent 65%)"
+    aria-hidden="true"
   >
-    <div class="hero-fade-in" style="--delay: 0s">
-      <span class="block-subtitle mt-16 mb-6 block text-[0.65rem] sm:mt-32 sm:text-xs">
-        Discover new data flow
-      </span>
-    </div>
-    <div class="hero-fade-in mx-auto max-w-3xl px-4" style="--delay: 0.05s">
-      <h1
-        class="xs:text-4xl text-[1.7rem] leading-[1.1] font-bold tracking-tight md:text-5xl lg:text-6xl"
-      >
-        <span class="text-heroText">One platform to track</span><br />
-        <span class="text-heroText">the full picture</span>
-      </h1>
-    </div>
-    <div class="hero-fade-in" style="--delay: 0.1s">
-      <p
-        class="text-secondaryText mx-auto mt-7 max-w-2xl px-4 text-sm leading-relaxed sm:text-base"
-      >
-        A complete analytics platform designed to scale with your team - from your first event to
-        billions of data points.
-      </p>
-    </div>
-    <div class="hero-fade-in" style="--delay: 0.15s">
-      <div class="mt-10 mb-24 flex flex-col justify-center gap-2 sm:mb-40 sm:flex-row">
-        <button
-          class="contained-button mr-0 mb-2 h-12 w-72 text-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(99,102,241,0.25)] sm:mr-2 sm:mb-0 sm:w-44 lg:mr-3"
-          data-open-modal
-          aria-label="Get started"
-        >
-          Get Started
-        </button>
-        <button
-          class="text-primaryText bg-bgDark2 hover:bg-bgDark3 border-primaryColor flex h-12 w-72 cursor-pointer items-center justify-center rounded-xl border border-solid text-sm font-bold transition sm:w-44"
-          data-open-modal
-          aria-label="Live demo"
-        >
-          Live demo
-        </button>
+  </div>
+  <div class="relative mx-auto grid w-11/12 items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:w-10/12 2xl:w-7xl">
+    <div class="text-left">
+      <div class="hero-fade-in" style="--delay: 0s">
+        <span class="block-subtitle mb-6 block text-[0.65rem] sm:text-xs">{company.tagline}</span>
+      </div>
+      <div class="hero-fade-in" style="--delay: 0.05s">
+        <h1 class="xs:text-4xl text-[1.9rem] leading-[1.1] font-bold tracking-tight md:text-5xl xl:text-6xl">
+          <span class="text-heroText">The best of India,</span><br />
+          <span class="text-heroText">delivered to your port</span>
+        </h1>
+      </div>
+      <div class="hero-fade-in" style="--delay: 0.1s">
+        <p class="text-secondaryText mt-7 max-w-xl text-sm leading-relaxed sm:text-base">
+          Basmati and non-basmati rice, black rice, green cardamom, jaggery, makhana and handmade
+          cane and bamboo handicrafts, sourced directly from Indian growers and artisans. FSSAI licensed, quality checked and packed to your
+          brand, for importers, wholesalers and distributors worldwide.
+        </p>
+      </div>
+      <div class="hero-fade-in" style="--delay: 0.15s">
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a
+            class="contained-button h-12 w-full text-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(99,102,241,0.25)] sm:w-48"
+            href="#products"
+          >
+            View our products
+          </a>
+          <a
+            class="text-primaryText bg-bgDark2 hover:bg-bgDark3 border-primaryColor flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-solid text-sm font-bold transition sm:w-48"
+            href="#contact"
+          >
+            Request a quote
+          </a>
+        </div>
+      </div>
+      <div class="hero-fade-in" style="--delay: 0.2s">
+        <p class="text-secondaryText mt-8 text-sm italic">{company.slogan}</p>
       </div>
     </div>
-    <div class="relative z-20 flex w-screen justify-center">
-      <div
-        class="hero-fade-in image-glow-border absolute z-10 mx-auto w-4/5 rounded-xl lg:top-6 xl:top-0 2xl:w-[75rem]"
-        style="--delay: 0.15s; opacity: 0.005"
-      >
+
+    <div class="hero-fade-in relative" style="--delay: 0.15s">
+      <div class="image-glow-border relative rounded-2xl">
         <Image
-          src={dashboard}
-          alt="Dashboard image"
-          class="main-border-gray w-full rounded-xl"
+          src={terminal}
+          alt="Colourful shipping containers stacked at a container port terminal"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 50vw, 92vw"
+          class="main-border-gray aspect-[4/3] w-full rounded-2xl object-cover"
           fetchpriority="high"
           loading="eager"
         />
-        <div class="pointer-events-none absolute inset-0 rounded-xl bg-black/10"></div>
-      </div>
-    </div>
-    <div class="relative flex w-screen justify-center">
-      <div class="shape-divider-bottom-1665343298 mt-4 hidden sm:mt-16 md:mt-52 lg:block">
-        <svg
-          data-name="Layer 1"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-          class="bg-bgDark2"
-          aria-hidden="true"
-        >
-          <path d="M1200 0L0 0 598.97 114.72 1200 0z" class="shape-fill bg-bgDark1 fill-bgDark1"
-          ></path>
-        </svg>
+        <div class="pointer-events-none absolute inset-0 rounded-2xl bg-black/10"></div>
       </div>
     </div>
   </div>

@@ -32,6 +32,45 @@
   --breakpoint-2xl: 1536px;
 }
 
+/* Light theme: same variable names, light values. Selected by <html data-theme="light">. */
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-primaryColor: rgb(79, 70, 229);
+  --color-secondaryColor: rgb(79, 70, 229);
+  --color-primaryText: rgb(17, 24, 39);
+  --color-heroText: rgb(17, 24, 39);
+  --color-secondaryText: rgb(75, 85, 99);
+  --color-bgDark1: rgb(255, 255, 255);
+  --color-bgDark2: rgb(246, 247, 250);
+  --color-bgDark3: rgb(236, 238, 243);
+  --color-bgDark3Hover: rgb(229, 231, 238);
+  --color-bgDark3HoverLight: rgb(255, 255, 255);
+  --color-bgDarkTransparent: rgb(255 255 255 / 0.8);
+  --color-bgDarkTransparentDarker: rgb(15 23 42 / 0.45);
+  --color-bgDarkTransparentLighter: rgb(255 255 255 / 0.85);
+  --color-bgDark1Lighter: rgb(250, 250, 252);
+  --color-mainBorder: rgb(15 23 42 / 0.16);
+  --color-mainBorderDarker: rgb(15 23 42 / 0.08);
+  --color-mainBorderSubtler: rgb(15 23 42 / 0.12);
+  --color-mainBorderFaintest: rgb(15 23 42 / 0.08);
+  --color-mainBorderSubtle: rgb(15 23 42 / 0.12);
+  --color-quoteIconColor: rgb(100, 116, 139);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Light theme: cards sit on white with a soft shadow instead of a translucent dark fill. */
+html[data-theme='light'] .card {
+  background-color: rgb(255 255 255);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.05);
+}
+html[data-theme='light'] .card:hover {
+  box-shadow: 0 2px 4px rgb(15 23 42 / 0.06), 0 10px 28px rgb(15 23 42 / 0.09);
+}
+
 /* Layout */
 
 .content-container {
@@ -71,7 +110,7 @@
 /* Buttons */
 
 .contained-button {
-  @apply bg-primaryColor text-primaryText flex cursor-pointer items-center justify-center rounded-lg font-bold transition hover:bg-[#7274f3];
+  @apply bg-primaryColor flex cursor-pointer items-center justify-center rounded-lg font-bold text-white transition hover:brightness-110;
 }
 .outlined-button {
   @apply text-primaryText border-mainBorder bg-bgDark2 hover:bg-bgDark3 cursor-pointer rounded-xl border border-solid text-sm;
@@ -180,7 +219,7 @@
   }
 }
 .modal-close-button {
-  @apply absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[rgb(255,255,255,0.7)] transition hover:text-white;
+  @apply text-secondaryText hover:text-primaryText hover:bg-bgDark3 absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition;
 }
 
 .modal-close-button svg {

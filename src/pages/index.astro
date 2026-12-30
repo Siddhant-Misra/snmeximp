@@ -1,32 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
 import Navbar from '../components/Navbar.astro';
 import Features1 from '../components/Features1.astro';
-import Features2 from '../components/Features2.astro';
-import Testimonials from '../components/Testimonials.astro';
-import FeaturesDiagonal from '../components/FeaturesDiagonal.astro';
-import Pricing from '../components/Pricing.astro';
+import Products from '../components/Products.astro';
+import Certifications from '../components/Certifications.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 import FAQ from '../components/FAQ.astro';
-import Brands from '../components/Brands.astro';
-import Blog from '../components/Blog.astro';
 import Footer from '../components/Footer.astro';
 import ScrollUpButton from '../components/ScrollUpButton.astro';
-import Gallery from '../components/Gallery.astro';
 import CtaBottom from '../components/CtaBottom.astro';
+import { company } from '../site';
 ---
 
-<Layout title="Tailcast">
+<Layout
+  title={`${company.name} | Export • Import • Global Trade`}
+  description="SNM EXIMP, Chennai, exports Indian products: basmati and non-basmati rice, black rice, green cardamom, jaggery, makhana, cane and bamboo handicrafts and more. FSSAI licensed, private label packing, samples before every order."
+>
   <Navbar />
   <Hero />
+  <ProductShowcase />
   <Features1 />
-  <Features2 />
-  <FeaturesDiagonal />
-  <Pricing />
-  <Brands />
-  <Gallery />
-  <Testimonials />
-  <Blog />
+  <Products />
+  <Certifications />
+  <HowItWorks />
   <FAQ />
   <CtaBottom />
   <Footer />

@@ -1,15 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import feature1 from '../assets/images/feature1.jpg';
-import feature2 from '../assets/images/feature2.jpg';
-import feature3 from '../assets/images/feature3.jpg';
-import feature4 from '../assets/images/feature4.jpg';
+import feature1 from '../assets/images/rice/paddy-planting.jpg';
+import feature2 from '../assets/images/products/handicraft-cane-shop.jpg';
+import feature3 from '../assets/images/rice/basmati-bowl.jpg';
+import feature4 from '../assets/images/products/makhana-roasted.jpg';
 import CheckArrowIcon from '../assets/icons/CheckArrowIcon.astro';
 ---
 
 <section
-  class="bg-bgDark2 -mt-8 mb-8 w-full pt-24 sm:-mt-8 sm:mb-24 md:pt-[12vw] lg:pt-16 xl:-mt-8 2xl:mt-0"
-  id="features"
+  class="bg-bgDark2 mb-8 w-full pt-24 sm:mb-24 lg:pt-28"
+  id="about"
 >
   <div class="fade-in">
     <div
@@ -17,18 +17,20 @@ import CheckArrowIcon from '../assets/icons/CheckArrowIcon.astro';
     >
       <div class="mb-12 w-full lg:mb-0 lg:w-1/2">
         <div class="lg:w-unset mx-auto w-11/12 sm:w-4/5 md:w-3/4 lg:mx-auto">
-          <span class="block-subtitle">Embrace Innovation</span>
+          <span class="block-subtitle">Why buy from us</span>
           <h2 class="block-big-title mt-6 mb-8 text-4xl lg:text-5xl">
-            Unlike any tool you used before
+            Sourced at the source, checked at every step
           </h2>
           <p class="text-secondaryText mb-10 leading-loose">
-            Discover a new level of data analysis with our innovative and user-friendly platform.
-            Transform your business needs with actionable insights.
+            We buy directly from farmers, processors and artisans across India, from basmati
+            growers and makhana producers to cane and bamboo craftspeople. Every product is cleaned, sorted and checked to
+            your specification before it is packed, so you get the same quality in every
+            shipment.
           </p>
           <ul class="text-primaryText mb-6">
-            <li class="mb-4 flex"><CheckArrowIcon /><span>Real-time data visualization</span></li>
-            <li class="mb-4 flex"><CheckArrowIcon /><span>Advanced predictive analytics</span></li>
-            <li class="mb-4 flex"><CheckArrowIcon /><span>Seamless integration with APIs</span></li>
+            <li class="mb-4 flex"><CheckArrowIcon /><span>FSSAI licensed food business</span></li>
+            <li class="mb-4 flex"><CheckArrowIcon /><span>Pre-shipment samples for every order</span></li>
+            <li class="mb-4 flex"><CheckArrowIcon /><span>Private label and custom packing</span></li>
           </ul>
         </div>
       </div>
@@ -40,7 +42,7 @@ import CheckArrowIcon from '../assets/icons/CheckArrowIcon.astro';
             <div class="relative">
               <Image
                 src={feature1}
-                alt="Feature image 1"
+                alt="Farm workers planting rice seedlings in a green paddy field"
                 class="sm:mx-unset image-border mx-auto rounded-xl"
                 loading="eager"
                 decoding="sync"
@@ -52,7 +54,7 @@ import CheckArrowIcon from '../assets/icons/CheckArrowIcon.astro';
             <div class="relative">
               <Image
                 src={feature2}
-                alt="Feature image 2"
+                alt="Handmade cane swing chairs and sofas outside a workshop"
                 class="sm:mx-unset image-border mx-auto rounded-xl"
                 loading="eager"
                 decoding="sync"
@@ -66,7 +68,7 @@ import CheckArrowIcon from '../assets/icons/CheckArrowIcon.astro';
             <div class="relative">
               <Image
                 src={feature3}
-                alt="Feature image 3"
+                alt="Uncooked basmati rice in a bowl"
                 class="image-border rounded-xl"
                 loading="eager"
                 decoding="sync"
@@ -78,7 +80,7 @@ import CheckArrowIcon from '../assets/icons/CheckArrowIcon.astro';
             <div class="relative">
               <Image
                 src={feature4}
-                alt="Feature image 4"
+                alt="Roasted makhana in a white bowl"
                 class="image-border rounded-xl"
                 loading="eager"
                 decoding="sync"

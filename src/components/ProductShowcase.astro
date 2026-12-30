@@ -1,0 +1,190 @@
+---
+/**
+ * Product showcase: two rows of product photos scrolling in opposite directions
+ * (built from the template's testimonials marquee). Clicking a photo opens that
+ * product's popup from the Products section.
+ */
+import { Image } from 'astro:assets';
+import riceBowl from '../assets/images/rice/basmati-bowl.jpg';
+import riceHeap from '../assets/images/rice/basmati-heap.jpg';
+import riceMacro1 from '../assets/images/rice/basmati-macro-1.jpg';
+import riceSpiced from '../assets/images/rice/basmati-cooked-spiced.jpg';
+import riceCilantro from '../assets/images/rice/basmati-cooked-cilantro.jpg';
+import paddyPlanting from '../assets/images/rice/paddy-planting.jpg';
+import paddyDrying from '../assets/images/rice/paddy-drying.jpg';
+import blackRice from '../assets/images/products/black-rice.jpg';
+import cardamom from '../assets/images/products/green-cardamom.jpg';
+import jaggeryCubes from '../assets/images/products/jaggery-cubes.jpg';
+import jaggerySizes from '../assets/images/products/jaggery-sizes.jpg';
+import jaggeryLarge from '../assets/images/products/jaggery-large-blocks.jpg';
+import craftShop from '../assets/images/products/handicraft-cane-shop.jpg';
+import craftSwing from '../assets/images/products/handicraft-swing-chair.jpg';
+import craftChairs from '../assets/images/products/handicraft-cane-chairs.jpg';
+import makhana from '../assets/images/products/makhana-roasted.jpg';
+import terminal from '../assets/images/products/container-terminal.jpg';
+
+type Tile = { label: string; category?: string; image: ImageMetadata; alt: string };
+
+const row1: Tile[] = [
+  { label: '1121 Basmati', category: 'rice', image: riceBowl, alt: 'Uncooked basmati rice in a bowl' },
+  { label: 'Green Cardamom', category: 'spices', image: cardamom, alt: 'Whole green cardamom pods' },
+  { label: 'Jaggery Blocks', category: 'jaggery', image: jaggeryLarge, alt: 'Large solid blocks of jaggery' },
+  { label: 'Cane Swing Chairs', category: 'handicrafts', image: craftSwing, alt: 'Hand-woven cane hanging swing chair' },
+  { label: 'Black Rice', category: 'rice', image: blackRice, alt: 'Uncooked black rice on a plate' },
+  { label: 'Makhana', category: 'makhana', image: makhana, alt: 'Roasted makhana in a bowl' },
+  { label: 'Basmati Rice', category: 'rice', image: riceSpiced, alt: 'Cooked basmati rice with whole spices' },
+  { label: 'Container shipping', image: terminal, alt: 'Shipping containers at a port terminal' },
+];
+
+const row2: Tile[] = [
+  { label: 'Traditional Basmati', category: 'rice', image: riceCilantro, alt: 'Cooked basmati rice with coriander and lime' },
+  { label: 'Jaggery', category: 'jaggery', image: jaggerySizes, alt: 'Small and large pieces of jaggery' },
+  { label: 'Cane Furniture', category: 'handicrafts', image: craftShop, alt: 'Cane swing chairs and sofas outside a workshop' },
+  { label: 'Sourced from farms', image: paddyPlanting, alt: 'Farm workers planting rice seedlings' },
+  { label: '1718 Basmati', category: 'rice', image: riceHeap, alt: 'Heap of long white basmati rice grains' },
+  { label: 'Sugandha Golden Sella', category: 'rice', image: paddyDrying, alt: 'Golden rice paddy hung up to dry' },
+  { label: '1509 Basmati', category: 'rice', image: riceMacro1, alt: 'Close-up of long basmati rice grains' },
+  { label: 'Cane Chairs', category: 'handicrafts', image: craftChairs, alt: 'Row of cane armchairs' },
+  { label: 'Jaggery Cubes', category: 'jaggery', image: jaggeryCubes, alt: 'Cubes of jaggery on a plate' },
+];
+
+const rows = [
+  { items: row1, direction: 'marquee-left' },
+  { items: row2, direction: 'marquee-right' },
+];
+---
+
+<section class="bg-bgDark2 w-full overflow-hidden py-16 lg:py-24" aria-labelledby="showcase-title">
+  <div class="fade-in">
+    <div class="block-subtitle mb-6 text-center">From our land</div>
+    <h2 id="showcase-title" class="block-big-title mb-14 px-8 text-center sm:px-24 md:px-48">
+      To your world
+    </h2>
+
+    {
+      rows.map((row, r) => (
+        <div class:list={['marquee-container', r === 0 && 'mb-6']}>
+          <div class:list={['marquee-track', row.direction]}>
+            {[...row.items, ...row.items].map((t, i) => {
+              const duplicate = i >= row.items.length;
+              const content = (
+                <>
+                  <Image
+                    src={t.image}
+                    alt={duplicate ? '' : t.alt}
+                    widths={[420, 840]}
+                    sizes="420px"
+                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
+                  <span class="absolute bottom-4 left-4 rounded-full bg-black/45 px-3 py-1 text-sm font-semibold text-white backdrop-blur">
+                    {t.label}
+                  </span>
+                </>
+              );
+              return t.category ? (
+                <button
+                  type="button"
+                  class="marquee-tile group"
+                  data-open-category={t.category}
+                  aria-haspopup="dialog"
+                  aria-label={`See ${t.label}`}
+                  {...(duplicate ? { 'aria-hidden': 'true', tabindex: '-1' } : {})}
+                >
+                  {content}
+                </button>
+              ) : (
+                <div class="marquee-tile group" {...(duplicate ? { 'aria-hidden': 'true' } : {})}>
+                  {content}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .marquee-container {
+    position: relative;
+    width: 100%;
+  }
+  .marquee-container::before,
+  .marquee-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bgDark2) 0%, transparent 100%);
+  }
+  .marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bgDark2) 0%, transparent 100%);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+  }
+  .marquee-left {
+    animation: marqueeLeft 70s linear infinite;
+  }
+  .marquee-right {
+    animation: marqueeRight 70s linear infinite;
+  }
+  .marquee-container:hover .marquee-track,
+  .marquee-container:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+
+  @keyframes marqueeLeft {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marqueeRight {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .marquee-tile {
+    position: relative;
+    flex-shrink: 0;
+    width: 340px;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-mainBorderFaintest);
+    cursor: default;
+  }
+  button.marquee-tile {
+    cursor: pointer;
+  }
+  @media (max-width: 640px) {
+    .marquee-tile {
+      width: 260px;
+      height: 180px;
+    }
+  }
+</style>
