@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siddhant-misra.github.io/snmeximp/sitemap-index.xml
