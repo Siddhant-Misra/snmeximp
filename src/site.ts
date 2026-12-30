@@ -1,6 +1,9 @@
 // One place for company details and product data.
 // Everything in [square brackets] is a placeholder to replace before going live.
 
+// Site root including the base path, so links work in a subfolder and on a domain.
+export const homeUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 export const company = {
   name: 'SNM EXIMP',
   tagline: 'Export • Import • Global Trade',
@@ -11,7 +14,7 @@ export const company = {
   whatsapp: '918778242360', // assumed same as phone: confirm it is on WhatsApp
   address: '104/D, Nu Tech South Terrace, Chinmaya Nagar, Chennai 600092, India',
   website: 'https://www.snmeximp.com',
-  fssaiLicense: '[14-digit FSSAI licence no.]',
+  fssaiLicense: '', // 14-digit number; the site hides the licence line while this is empty
 };
 
 export type ImageKey =

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tailcast.vercel.app/sitemap-index.xml
+Sitemap: https://siddhant-misra.github.io/snmeximp/sitemap-index.xml

@@ -3,7 +3,9 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.snmeximp.com',
+  // GitHub Pages address. For the company domain, set site to it and base to '/'.
+  site: 'https://siddhant-misra.github.io',
+  base: '/snmeximp/',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

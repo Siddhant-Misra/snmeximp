@@ -1,20 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logos/img/snmeximp-mark.png';
-import { company } from '../site';
+import { company, homeUrl } from '../site';
 import ThemeToggle from './ThemeToggle.astro';
 
 const navbarLinks = [
-  { label: 'Home', href: '/#home' },
-  { label: 'Products', href: '/#products' },
-  { label: 'Quality', href: '/#quality' },
-  { label: 'How we export', href: '/#process' },
-  { label: 'FAQ', href: '/#FAQ' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', href: homeUrl + '#home' },
+  { label: 'Products', href: homeUrl + '#products' },
+  { label: 'Quality', href: homeUrl + '#quality' },
+  { label: 'How we export', href: homeUrl + '#process' },
+  { label: 'FAQ', href: homeUrl + '#FAQ' },
+  { label: 'Contact', href: homeUrl + '#contact' },
 ];
 
 const currentPath = Astro.url.pathname;
-const isHomepage = currentPath === '/' || currentPath === '/index.html';
+const isHomepage = currentPath === homeUrl || currentPath === `${homeUrl}index.html`;
 
 const isActive = (href: string) => {
   if (href.includes('#')) return false;
@@ -30,7 +30,7 @@ const isActive = (href: string) => {
 >
   <div class="relative flex w-11/12 items-center justify-between xl:w-10/12 2xl:w-7xl">
     <div>
-      <a href="#home" aria-label="Home">
+      <a href={`${homeUrl}#home`} aria-label="Home">
         <div class="flex grow basis-0 items-center justify-start">
           <div class="rounded-xl bg-white px-2 py-1 shadow-sm">
             <Image src={logo} alt={`${company.name} logo`} height={56} class="h-14 w-auto" loading="eager" />
@@ -61,7 +61,7 @@ const isActive = (href: string) => {
         <ThemeToggle />
         <a
           class="contained-button rounded-xl px-6 py-2 text-sm"
-          href="/#contact"
+          href={`${homeUrl}#contact`}
         >
           Request a quote
         </a>
@@ -99,7 +99,7 @@ const isActive = (href: string) => {
         </a>
       ))
     }
-    <a class="mobile-nav-link contained-button rounded-xl px-8 py-3" href="/#contact">
+    <a class="mobile-nav-link contained-button rounded-xl px-8 py-3" href={`${homeUrl}#contact`}>
       Request a quote
     </a>
   </div>

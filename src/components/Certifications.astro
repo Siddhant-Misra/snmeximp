@@ -51,7 +51,7 @@ const checks = [
             </div>
             <div>
               <p class="text-primaryText text-lg font-bold">FSSAI Licensed</p>
-              <p class="text-secondaryText text-sm">Licence no. {company.fssaiLicense}</p>
+              {company.fssaiLicense && <p class="text-secondaryText text-sm">Licence no. {company.fssaiLicense}</p>}
             </div>
           </div>
         </div>

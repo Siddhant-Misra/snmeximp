@@ -11,7 +11,9 @@ import interLatin700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?
 import { ClientRouter } from 'astro:transitions';
 import '../styles/Theme.css';
 import '../styles/diagonals.css';
-import InvitationModal from '../components/InvitationModal.astro';
+import { getImage } from 'astro:assets';
+import shareImage from '../assets/images/products/container-terminal.jpg';
+import { company, homeUrl } from '../site';
 
 interface Props {
   title: string;
@@ -27,14 +29,15 @@ interface Props {
 
 const {
   title,
-  description = 'Open-source dark-themed website template built with Astro and Tailwind CSS. Responsive, fast, and ready to customize.',
+  description = `${company.name}: ${company.tagline}`,
   ogType = 'website',
   articleMeta,
   noindex = false,
 } = Astro.props;
 
-const siteUrl = 'https://www.snmeximp.com';
-const ogImage = `${siteUrl}/og-image.png`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const share = await getImage({ src: shareImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogImage = new URL(share.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -42,11 +45,11 @@ const ogImage = `${siteUrl}/og-image.png`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={`${homeUrl}favicon.png`} />
     <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin500} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin700} as="font" type="font/woff2" crossorigin />
-    <link rel="canonical" href={`${siteUrl}${Astro.url.pathname}`} />
+    <link rel="canonical" href={pageUrl} />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -69,11 +72,11 @@ const ogImage = `${siteUrl}/og-image.png`;
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={`${siteUrl}${Astro.url.pathname}`} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1228" />
+    <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content={title} />
+    <meta property="og:site_name" content={company.name} />
     <meta property="og:locale" content="en_US" />
     {articleMeta && <meta property="article:published_time" content={articleMeta.publishedTime} />}
     {articleMeta && <meta property="article:author" content={articleMeta.author} />}
@@ -89,7 +92,6 @@ const ogImage = `${siteUrl}/og-image.png`;
     <main aria-label="Main content">
       <slot />
     </main>
-    <InvitationModal />
     <style is:global>
       html {
         font-family: Inter;

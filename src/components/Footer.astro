@@ -1,27 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logos/img/snmeximp-full.png';
-import { company, photoCredits } from '../site';
+import { company, homeUrl, photoCredits } from '../site';
 
 const footerData = [
   {
     title: 'Products',
     items: [
-      { label: 'Basmati rice', href: '/#products' },
-      { label: 'Non-basmati and black rice', href: '/#products' },
-      { label: 'Jaggery', href: '/#products' },
-      { label: 'Makhana', href: '/#products' },
-      { label: 'Green cardamom', href: '/#products' },
-      { label: 'Handicrafts', href: '/#products' },
+      { label: 'Basmati rice', href: homeUrl + '#products' },
+      { label: 'Non-basmati and black rice', href: homeUrl + '#products' },
+      { label: 'Jaggery', href: homeUrl + '#products' },
+      { label: 'Makhana', href: homeUrl + '#products' },
+      { label: 'Green cardamom', href: homeUrl + '#products' },
+      { label: 'Handicrafts', href: homeUrl + '#products' },
     ],
   },
   {
     title: 'Company',
     items: [
-      { label: 'Why buy from us', href: '/#about' },
-      { label: 'Quality', href: '/#quality' },
-      { label: 'How we export', href: '/#process' },
-      { label: 'FAQ', href: '/#FAQ' },
+      { label: 'Why buy from us', href: homeUrl + '#about' },
+      { label: 'Quality', href: homeUrl + '#quality' },
+      { label: 'How we export', href: homeUrl + '#process' },
+      { label: 'FAQ', href: homeUrl + '#FAQ' },
     ],
   },
   {
@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
           <p
             class="mx-auto mt-4 mb-6 text-center leading-loose text-secondaryText sm:w-[22rem] lg:mx-0 lg:w-[20rem] lg:text-left xl:w-[24rem]"
           >
-            {company.name}: {company.tagline}. FSSAI licence no. {company.fssaiLicense}.<br />
+            {company.name}: {company.tagline}.{company.fssaiLicense && ` FSSAI licence no. ${company.fssaiLicense}.`}<br />
             {company.address}
           </p>
         </div>
