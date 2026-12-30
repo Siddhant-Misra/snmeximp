@@ -12,7 +12,6 @@ export const company = {
   email: 'snmeximp@outlook.com',
   phone: '+91 87782 42360',
   whatsapp: '918778242360', // assumed same as phone: confirm it is on WhatsApp
-  address: '104/D, Nu Tech South Terrace, Chinmaya Nagar, Chennai 600092, India',
   website: 'https://www.snmeximp.com',
   fssaiLicense: '', // 14-digit number; the site hides the licence line while this is empty
 };
